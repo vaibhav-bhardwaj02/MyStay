@@ -83,6 +83,10 @@ app.use("/listings", listingRouter);//to use listing routes ---------------
 app.use("/listings/:id/reviews", reviewRouter);// to use reviews route-----------
 app.use("/", userRouter);// to use user route-----------
 
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
 // defining error handling middleware-------------
 app.all("/{*splat}", (req, res, next) => {
     console.log("Requested URL:", req.originalUrl);
