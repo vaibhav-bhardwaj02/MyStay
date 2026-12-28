@@ -1,0 +1,139 @@
+body{
+     font-family: "Plus Jakarta Sans", sans-serif;
+     flex-direction: column;
+     min-height: 100vh;
+     display: flex;
+}
+.container{
+    flex: 1;
+}
+
+/* Logo styling */
+.logo {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    margin-right: 5px;
+}
+
+/* App name styling ------------------*/
+.app-name {
+    font-size: 18px;
+    font-family: 'Arial', sans-serif;
+    font-weight: 600;
+    color: rgba(60, 5, 5, 0.616);
+    padding-top: 5px;
+}
+/* navbar  ---------------------------*/
+.navbar-nav{
+    padding-top: 5px;
+}
+.navbar{
+    background-color: white;
+}
+
+/* footer------------------------------- */
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+.f-info-links a:hover{
+    text-decoration: underline;
+    color: #222222;
+}
+.f-info{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-content: space-evenly;
+    text-align: center;
+    height: 8rem;
+    background-color: #ebebeb;
+}
+.f-info-links,.f-info-socials,.f-info-brand{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.f-info-socials i{
+    margin-right: 1rem;
+    font-size: 1.2rem;
+}
+
+/* cards ----------------------------------*/
+.listing-card {
+    border: none;
+    margin-bottom: 1.5rem;
+}
+.card-img-top{
+    border-radius: 1rem;
+    width: 100%;
+    object-fit: cover;
+}
+.card-body{
+    padding: 0;
+}
+.card-text-p{
+    font-weight: 400;
+    font-family:"Plus Jakarta Sans", sans-serif;;
+}
+.list-link{
+    text-decoration: none;
+}
+.card-img-overlay{
+    opacity: 0;
+    background-color: white;
+}
+.card-img-overlay:hover{
+    opacity: 0.2;
+}
+
+/* form styling------------- */
+.add-btn, .edit-btn, .subReview-btn{
+    background-color: rgba(60, 5, 5, 0.616);
+    color: white;
+    border: none;
+}
+
+/* show page */
+.show-img {
+    width: 100%;
+    height: auto;
+    max-height: 60vh; /* Prevents super tall images from taking up the whole screen */
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+
+.btns{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.show-cards{
+    padding-left: 0;
+    padding-right: 0;
+}
+.subReview-btn:hover{
+    background-color: rgba(60, 5, 5, 0.616);
+    color: white;
+    border: none;
+}
+
+/* map */
+#map {
+    height: 440px;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+@media (max-width: 576px) {
+    #map {
+        height: 300px;
+    }
+    .show-img {
+        max-height: 45vh;
+    }
+}

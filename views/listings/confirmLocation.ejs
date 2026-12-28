@@ -1,0 +1,23 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div class="row mt-5">
+    <div class="col-8 offset-2">
+        <div class="card p-4 shadow-sm">
+            <h3>Confirm Your New Location</h3>
+            <p class="text-muted">Please verify that Mapbox found the correct location before updating your listing.</p>
+            <hr>
+            <p><strong>You entered:</strong><%= newLocation %>, <%= newCountry %></p>
+            <p><strong>Mapbox found:</strong><%= placeName %></p>
+            <hr>
+            <p>Is this the correct location for your listing?</p>
+
+            <form method="POST" action="/listings/<%= listData._id %>/confirm-location">
+                <button class="btn btn-success">Yes, confirm location</button>
+            </form>
+
+            <form method="POST" action="/listings/<%= listData._id %>/cancel-location"class="mt-2">
+                <button class="btn btn-outline-danger">Cancel and keep previous location</button>
+            </form>
+        </div>
+    </div>
+</div>
