@@ -1,10 +1,16 @@
-
+require("dotenv").config({ path: "../.env" });
 const mongoose = require("mongoose");
 const InitData = require("./data.js");
 const Listing = require("../models/listing.js");
 
+const dbUrl = process.env.ATLASDB_URL;
+
 async function main() {
-    await mongoose.connect("mongodb://127.0.0.1:27017/MyStay");
+    if (!dbUrl) {
+        throw new Error("ATLASDB_URL is missing. Check your .env file.");
+    }
+    await mongoose.connect(dbUrl);
+    console.log("Connected to MongoDB Atlas");
 }
 
 const initDB = async () => {
@@ -19,7 +25,7 @@ const initDB = async () => {
 
         const newListings = InitData.data.map((obj) => ({
             ...obj,
-            owner: "6b23a5ce929abd2237a26dbb"
+            owner: "6b3291f553fc88fa42d9cc6e" // Replace with your Atlas user _id if different
         }));
 
         // Insert new listings first
@@ -43,6 +49,7 @@ const initDB = async () => {
 
     } finally {
         await mongoose.connection.close();
+        console.log("Database connection closed.");
     }
 };
 
